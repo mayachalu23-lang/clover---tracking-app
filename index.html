@@ -2,21 +2,25 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Clover — Fokus & Habit Tracker</title>
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f382a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Clover" />
+  <title>Clover — Fokus & Habits</title>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
   <style>
     :root {
       --bg: #f4f7f5;
       --surface: #ffffff;
       --text: #1c1c1e;
       --text-muted: #6e6e73;
-      --accent: #0f382a;       /* Mercedes Andraditgrün Metallic */
-      --accent-soft: #e3ece7;  /* Passender heller Farbton dazu */
+      --accent: #0f382a;
+      --accent-soft: #e3ece7;
       --border: #dfe6e2;
+      --danger: #b42318;
+      --danger-soft: #fef3f2;
       --radius: 18px;
-      --danger: #c93b3b;
     }
 
     * {
@@ -39,114 +43,38 @@
     .app-container {
       width: 100%;
       max-width: 440px;
-      padding: 20px 18px 40px;
+      padding: 20px 18px 48px;
     }
 
-    /* Header / Top-Bar */
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 24px;
-      min-height: 36px;
-      position: relative;
+      gap: 10px;
+      margin-bottom: 14px;
+      min-height: 40px;
     }
 
-    .top-bar-left {
-      min-width: 85px;
+    .top-left {
       display: flex;
       align-items: center;
+      gap: 8px;
+      min-width: 60px;
     }
 
-    .top-bar-right {
-      min-width: 85px;
+    .top-bar h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-align: center;
+      flex: 1;
+    }
+
+    .top-right {
       display: flex;
+      align-items: center;
       justify-content: flex-end;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .top-bar h1 {
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      text-align: center;
-    }
-
-    .date-badge {
-      font-size: 0.82rem;
-      font-weight: 500;
-      background: var(--accent-soft);
-      color: var(--accent);
-      padding: 4px 10px;
-      border-radius: 99px;
-    }
-
-    .profile-pill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 4px 11px 4px 5px;
-      border-radius: 99px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(15, 56, 42, 0.04);
-      transition: border-color 0.15s ease, transform 0.12s ease;
-    }
-
-    .profile-pill-btn:hover {
-      border-color: var(--accent);
-    }
-
-    .profile-pill-btn:active {
-      transform: scale(0.96);
-    }
-
-    .profile-avatar-mini {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.7rem;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .profile-avatar-mini svg {
-      width: 13px;
-      height: 13px;
-    }
-
-    .profile-pill-name {
-      max-width: 78px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .top-bar h1 {
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      text-align: center;
-    }
-
-    .date-badge {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      font-weight: 500;
-      background: var(--accent-soft);
-      color: var(--accent);
-      padding: 4px 10px;
-      border-radius: 99px;
+      min-width: 60px;
     }
 
     .icon-btn {
@@ -156,14 +84,68 @@
       background: none;
       border: none;
       color: var(--accent);
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
-      padding: 4px 0;
+      padding: 4px 6px;
+      border-radius: 10px;
     }
 
-    .icon-btn:active {
-      opacity: 0.65;
+    .profile-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px 4px 5px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .avatar-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .date-row {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .date-badge {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .welcome-banner {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .welcome-banner h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .welcome-banner p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-style: italic;
     }
 
     .hidden {
@@ -173,19 +155,18 @@
     .subtitle {
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-bottom: 28px;
+      font-size: 0.92rem;
+      margin-bottom: 22px;
     }
 
-    /* Kleeblatt Navigation Grid */
     .clover-grid {
       position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 10px;
       aspect-ratio: 1 / 1;
       max-width: 360px;
-      margin: 12px auto;
+      margin: 8px auto;
     }
 
     .clover-leaf {
@@ -198,18 +179,14 @@
       gap: 6px;
       padding: 16px;
       cursor: pointer;
-      transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease;
-      box-shadow: 0 4px 14px rgba(15, 56, 42, 0.04);
-      user-select: none;
-    }
-
-    .clover-leaf:hover {
-      border-color: var(--accent);
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
     }
 
     .clover-leaf:active {
       transform: scale(0.96);
       background: var(--accent-soft);
+      border-color: var(--accent);
     }
 
     .clover-leaf svg {
@@ -240,8 +217,8 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       background: var(--accent);
       color: #fff;
       border-radius: 50%;
@@ -250,22 +227,27 @@
       justify-content: center;
       border: 4px solid var(--bg);
       pointer-events: none;
-      box-shadow: 0 4px 12px rgba(15, 56, 42, 0.18);
     }
 
     .clover-center svg {
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
     }
 
-    /* Karten & Formulare */
     .input-card, .stat-card, .quote-card, .reflection-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
     }
 
     input[type="text"], select, textarea {
@@ -278,18 +260,15 @@
       background: var(--bg);
       color: var(--text);
       margin-bottom: 10px;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
     textarea {
+      min-height: 76px;
       resize: vertical;
-      min-height: 74px;
     }
 
     input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(15, 56, 42, 0.15);
+      outline: 2px solid var(--accent);
       background: var(--surface);
     }
 
@@ -299,11 +278,8 @@
       margin-bottom: 10px;
     }
 
-    .form-row:last-child {
-      margin-bottom: 0;
-    }
-
-    .form-row select {
+    .form-row select,
+    .form-row input {
       margin-bottom: 0;
       flex: 1;
     }
@@ -317,27 +293,53 @@
       font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
-      transition: opacity 0.15s ease, transform 0.1s ease;
     }
 
-    .btn-primary:active {
-      transform: scale(0.98);
-      opacity: 0.9;
+    .btn-secondary {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      margin-bottom: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecdca;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
     .btn-primary.full-width {
       width: 100%;
-      margin-top: 6px;
+      margin-top: 4px;
     }
 
-    /* Listen & Items */
     .list-group-title {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text-muted);
-      margin: 18px 0 8px 4px;
+      margin: 16px 0 8px 4px;
     }
 
     .item-card {
@@ -350,88 +352,57 @@
       padding: 13px 14px;
       margin-bottom: 8px;
       gap: 10px;
-      transition: opacity 0.2s ease, transform 0.15s ease;
     }
 
     .item-card.done {
-      opacity: 0.62;
+      opacity: 0.65;
     }
 
     .item-card.done .item-title {
       text-decoration: line-through;
-      color: var(--text-muted);
     }
 
     .item-left {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       flex: 1;
       min-width: 0;
     }
 
-    .item-content {
+    .item-meta {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      flex: 1;
+      gap: 3px;
       min-width: 0;
+      flex: 1;
     }
 
     .item-title {
+      font-weight: 600;
       font-size: 0.95rem;
-      font-weight: 500;
       word-break: break-word;
     }
 
-    .habit-meta {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      font-size: 0.75rem;
+    .item-sub {
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
 
-    .habit-freq-tag {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 1px 7px;
-      border-radius: 6px;
-      font-weight: 500;
-    }
-
-    .habit-progress-bar {
+    .progress-track {
       width: 100%;
-      height: 4px;
+      height: 6px;
       background: var(--accent-soft);
-      border-radius: 99px;
+      border-radius: 999px;
       overflow: hidden;
-      margin-top: 2px;
+      margin-top: 4px;
     }
 
-    .habit-progress-fill {
+    .progress-fill {
       height: 100%;
       background: var(--accent);
-      border-radius: 99px;
+      border-radius: 999px;
       transition: width 0.25s ease;
-    }
-
-    .habit-icon-box {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .habit-icon-box svg {
-      width: 17px;
-      height: 17px;
     }
 
     .check-circle {
@@ -440,12 +411,14 @@
       border-radius: 50%;
       border: 2px solid var(--accent);
       background: transparent;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background-color 0.15s ease;
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
     }
 
     .check-circle.checked {
@@ -453,15 +426,22 @@
       color: #fff;
     }
 
+    .habit-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
     .habit-badge {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 10px;
       border-radius: 99px;
       background: var(--accent-soft);
       color: var(--accent);
-      white-space: nowrap;
-      flex-shrink: 0;
+      border: none;
+      cursor: pointer;
     }
 
     .habit-badge.goal-reached {
@@ -474,35 +454,28 @@
       border: none;
       color: var(--text-muted);
       cursor: pointer;
-      padding: 4px;
-      display: flex;
+      padding: 6px;
+      border-radius: 8px;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
     }
 
-    .delete-btn:hover {
-      color: var(--danger);
-    }
-
-    /* Progress View */
     .stat-card {
       text-align: center;
-      padding: 28px 18px;
+      padding: 24px 16px;
     }
 
     .stat-label {
       font-size: 0.85rem;
       color: var(--text-muted);
-      font-weight: 500;
     }
 
     .stat-big {
-      font-size: 2.7rem;
+      font-size: 2.5rem;
       font-weight: 800;
       color: var(--accent);
-      margin: 8px 0;
-      letter-spacing: -0.03em;
+      margin: 6px 0;
     }
 
     .stat-sub {
@@ -510,30 +483,12 @@
       color: var(--text-muted);
     }
 
-    .stat-breakdown {
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .stat-breakdown strong {
-      color: var(--text);
-      font-weight: 700;
-    }
-
     .quote-card {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       background: var(--accent-soft);
       border: none;
-      color: var(--accent);
-      font-weight: 500;
     }
 
     .quote-card svg {
@@ -542,7 +497,6 @@
       height: 22px;
     }
 
-    /* Reflections View */
     .toggle-bar {
       display: flex;
       background: var(--border);
@@ -565,7 +519,6 @@
       font-size: 0.9rem;
       color: var(--text-muted);
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .toggle-btn.active {
@@ -582,273 +535,110 @@
       color: var(--text);
     }
 
-    /* Inline Hinweis / Toast ohne alert() */
-    .inline-notice {
-      background: var(--accent-soft);
-      color: var(--accent);
+    .status-note {
       font-size: 0.84rem;
-      font-weight: 600;
-      padding: 10px 12px;
-      border-radius: 12px;
-      margin-bottom: 12px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 9px 12px;
+      border-radius: 10px;
+      margin-top: 10px;
       text-align: center;
-    }
-
-    .inline-notice.error {
-      background: #fdecec;
-      color: var(--danger);
-    }
-
-    /* Profil & Backup Styles */
-    .profile-header-box {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-
-    .profile-avatar-large {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      font-weight: 700;
-      flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(15, 56, 42, 0.18);
-    }
-
-    .profile-avatar-large svg {
-      width: 26px;
-      height: 26px;
+      font-weight: 600;
     }
 
     .avatar-picker {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 8px;
       margin-bottom: 12px;
     }
 
-    .avatar-option {
-      height: 40px;
-      border-radius: 12px;
+    .avatar-choice {
+      padding: 8px 4px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg);
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
+      color: var(--text);
     }
 
-    .avatar-option svg {
-      width: 17px;
-      height: 17px;
-    }
-
-    .avatar-option.selected {
+    .avatar-choice.active {
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
-    }
-
-    .profile-stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .mini-stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 8px;
-      text-align: center;
-    }
-
-    .mini-stat-val {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--accent);
-    }
-
-    .mini-stat-lbl {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .section-card-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      color: var(--text);
-    }
-
-    .section-card-title svg {
-      width: 17px;
-      height: 17px;
-      color: var(--accent);
-    }
-
-    .section-card-desc {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .btn-secondary {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid transparent;
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      margin-bottom: 8px;
-      transition: opacity 0.15s ease, transform 0.1s ease;
-    }
-
-    .btn-secondary:active {
-      transform: scale(0.98);
-      opacity: 0.85;
-    }
-
-    .btn-secondary svg, .btn-primary svg, .btn-danger-outline svg {
-      width: 17px;
-      height: 17px;
-    }
-
-    .btn-danger-outline {
-      background: transparent;
-      color: var(--danger);
-      border: 1px solid #f2c7c7;
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      width: 100%;
-      margin-top: 6px;
-    }
-
-    .btn-danger-outline.confirming {
-      background: var(--danger);
-      color: #fff;
-      border-color: var(--danger);
-    }
-
-    .home-motto-pill {
-      display: inline-block;
-      margin-top: 6px;
-      font-size: 0.8rem;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 12px;
-      border-radius: 99px;
-      font-weight: 500;
     }
   </style>
 </head>
 <body>
   <div class="app-container">
-    <!-- Top Bar -->
     <header class="top-bar">
-      <div class="top-bar-left">
-        <button id="btn-back" class="icon-btn hidden" aria-label="Zurück zur Übersicht">
-          <i data-lucide="chevron-left" style="width:18px;height:18px;"></i>
-          <span>Übersicht</span>
+      <div class="top-left">
+        <button id="btn-back" class="icon-btn hidden" type="button">
+          <i data-lucide="chevron-left"></i>
+          <span>Zurück</span>
         </button>
-        <span id="header-date" class="date-badge"></span>
       </div>
       <h1 id="header-title">Clover</h1>
-      <div class="top-bar-right">
-        <button id="btn-open-profile" class="profile-pill-btn" type="button" aria-label="Profil & Datensicherung öffnen">
-          <span id="top-avatar-mini" class="profile-avatar-mini">
-            <i data-lucide="user"></i>
-          </span>
-          <span id="top-profile-name" class="profile-pill-name">Profil</span>
+      <div class="top-right">
+        <button id="btn-profile" class="profile-pill" type="button" aria-label="Profil öffnen">
+          <span id="header-avatar" class="avatar-dot">CL</span>
+          <span id="header-profile-name">Profil</span>
         </button>
       </div>
     </header>
 
-    <!-- 1. STARTANSICHT: CLOVER GRID -->
+    <div class="date-row">
+      <span id="header-date" class="date-badge"></span>
+    </div>
+
+    <!-- STARTANSICHT: KLEEBBLATT -->
     <main id="view-clover">
-      <div style="text-align:center; margin-bottom: 24px;">
-        <p id="home-greeting" class="subtitle" style="margin-bottom: 0;">Wähle deinen Fokus für heute</p>
-        <div id="home-motto-display" class="home-motto-pill hidden"></div>
+      <div id="welcome-banner" class="welcome-banner hidden">
+        <h2 id="welcome-title"></h2>
+        <p id="welcome-motto"></p>
       </div>
 
+      <p class="subtitle">Wähle deinen Fokus für heute</p>
+
       <div class="clover-grid">
-        <!-- Oben links: Goals -->
-        <button class="clover-leaf leaf-tl" data-target="goals" type="button">
+        <button class="clover-leaf leaf-tl" type="button" data-target="goals">
           <i data-lucide="target"></i>
           <span>Goals</span>
           <small>ABC-Methode</small>
         </button>
 
-        <!-- Oben rechts: Habits -->
-        <button class="clover-leaf leaf-tr" data-target="habits" type="button">
-          <i data-lucide="flame"></i>
+        <button class="clover-leaf leaf-tr" type="button" data-target="habits">
+          <i data-lucide="repeat"></i>
           <span>Habits</span>
-          <small>Tracker & Ziele</small>
+          <small>Tracker &amp; Ziele</small>
         </button>
 
-        <!-- Unten links: Progress -->
-        <button class="clover-leaf leaf-bl" data-target="progress" type="button">
+        <button class="clover-leaf leaf-bl" type="button" data-target="progress">
           <i data-lucide="trending-up"></i>
           <span>Progress</span>
           <small>Wochenvergleich</small>
         </button>
 
-        <!-- Unten rechts: Reflections -->
-        <button class="clover-leaf leaf-br" data-target="reflections" type="button">
+        <button class="clover-leaf leaf-br" type="button" data-target="reflections">
           <i data-lucide="book-open"></i>
           <span>Reflections</span>
           <small>5-Min Journal</small>
         </button>
 
-        <!-- Zentrales Kleeblatt -->
         <div class="clover-center" aria-hidden="true">
           <i data-lucide="clover"></i>
         </div>
       </div>
     </main>
 
-    <!-- 2. GOALS VIEW (ABC-Methode) -->
+    <!-- ANSICHT: GOALS (ABC) -->
     <section id="view-goals" class="hidden">
       <form id="form-goal" class="input-card">
-        <input
-          type="text"
-          id="goal-input"
-          placeholder="Neues Ziel eingeben..."
-          maxlength="120"
-          required
-        />
+        <input id="goal-input" type="text" placeholder="Neues Ziel formulieren..." required />
         <div class="form-row">
-          <select id="goal-priority" aria-label="Priorität wählen">
+          <select id="goal-priority" aria-label="Priorität">
             <option value="A">Prio A (Must-do)</option>
             <option value="B">Prio B (Wichtig)</option>
             <option value="C">Prio C (Nice-to-have)</option>
@@ -856,268 +646,141 @@
           <button type="submit" class="btn-primary">Hinzufügen</button>
         </div>
       </form>
-
       <div id="goals-list"></div>
     </section>
 
-    <!-- 3. HABITS VIEW (Tracker) -->
+    <!-- ANSICHT: HABITS -->
     <section id="view-habits" class="hidden">
       <form id="form-habit" class="input-card">
-        <input
-          type="text"
-          id="habit-input"
-          placeholder="Neues Habit (z. B. 20 Min. lesen)..."
-          maxlength="80"
-          required
-        />
+        <div class="card-title">Neuen Habit anlegen</div>
+        <input id="habit-input" type="text" placeholder="z. B. 20 Seiten lesen oder 10.000 Schritte" required />
+
         <div class="form-row">
-          <select id="habit-icon" aria-label="Kategorie & Icon wählen">
-            <option value="book">📚 Lesen</option>
-            <option value="dumbbell">🏋️ Sport / Fitness</option>
-            <option value="droplets">💧 Wasser trinken</option>
-            <option value="brain">🧘 Meditation</option>
-            <option value="code">💻 Lernen / Code</option>
-            <option value="moon">😴 Schlaf</option>
-            <option value="apple">🥗 Ernährung / Gesund essen</option>
-            <option value="footprints">🚶 Spazieren / Schritte</option>
-            <option value="piggy-bank">💰 Finanzen / Sparen</option>
-            <option value="palette">🎨 Kreativität / Zeichnen</option>
-            <option value="pen-tool">✍️ Journaling</option>
-            <option value="ban">🚫 Kein Zucker / Detox</option>
-            <option value="heart-pulse">🤸 Dehnen / Yoga</option>
-            <option value="music">🎵 Musik / Üben</option>
-            <option value="target">🎯 Fokus / Deep Work</option>
-            <option value="trees">🌲 Zeit in der Natur</option>
+          <select id="habit-category" aria-label="Kategorie und Icon">
+            <option value="book-open|Lesen">Lesen</option>
+            <option value="dumbbell|Sport">Sport</option>
+            <option value="droplets|Wasser">Wasser</option>
+            <option value="brain|Meditation">Meditation</option>
+            <option value="code|Lernen / Code">Lernen / Code</option>
+            <option value="moon|Schlaf">Schlaf</option>
+            <option value="apple|Ernährung">Ernährung</option>
+            <option value="footprints|Schritte">Schritte</option>
+            <option value="wallet|Finanzen">Finanzen</option>
+            <option value="pen-tool|Kreativität">Kreativität</option>
+            <option value="notebook-pen|Journaling">Journaling</option>
+            <option value="smartphone-off|Digital Detox">Digital Detox</option>
+            <option value="sparkles|Yoga &amp; Mobility">Yoga &amp; Mobility</option>
+            <option value="music|Musik">Musik</option>
+            <option value="timer|Deep Work">Deep Work</option>
+            <option value="trees|Natur &amp; Frischluft">Natur &amp; Frischluft</option>
           </select>
-          <select id="habit-frequency" aria-label="Rhythmus wählen">
-            <option value="Täglich">Täglich</option>
-            <option value="Werktags (Mo–Fr)">Werktags (Mo–Fr)</option>
-            <option value="5x pro Woche">5x pro Woche</option>
-            <option value="3x pro Woche">3x pro Woche</option>
+
+          <select id="habit-rhythm" aria-label="Rhythmus">
+            <option value="daily">Täglich</option>
+            <option value="weekdays">Werktags (Mo–Fr)</option>
+            <option value="5x">5x pro Woche</option>
+            <option value="3x">3x pro Woche</option>
           </select>
         </div>
+
         <div class="form-row">
-          <select id="habit-target" aria-label="Ziel-Dauer wählen">
-            <option value="21">21 Tage (Einstieg)</option>
-            <option value="30">30 Tage (Monats-Challenge)</option>
-            <option value="66">66 Tage (Automatismus)</option>
-            <option value="90" selected>90 Tage (Transformation)</option>
-            <option value="365">365 Tage (Jahresziel)</option>
-            <option value="0">Unbegrenzt (Streak)</option>
+          <select id="habit-duration" aria-label="Zielzeitraum">
+            <option value="21">21 Tage</option>
+            <option value="30">30 Tage</option>
+            <option value="66">66 Tage</option>
+            <option value="90" selected>90 Tage</option>
+            <option value="365">365 Tage</option>
+            <option value="streak">Offener Streak</option>
           </select>
-          <button type="submit" class="btn-primary">Starten</button>
         </div>
+
+        <button type="submit" class="btn-primary full-width">Habit hinzufügen</button>
       </form>
 
       <div id="habits-list"></div>
     </section>
 
-    <!-- 4. PROGRESS VIEW (Wochenvergleich) -->
+    <!-- ANSICHT: PROGRESS -->
     <section id="view-progress" class="hidden">
       <div class="stat-card">
         <div class="stat-label">Veränderung zur Vorwoche</div>
-        <div id="progress-percent" class="stat-big">+0 %</div>
-        <div id="progress-sub" class="stat-sub">Noch zu wenig Daten für den Vergleich</div>
-
-        <div class="stat-breakdown">
-          <span>Diese Woche: <strong id="stat-this-week">0</strong></span>
-          <span>Vorwoche: <strong id="stat-last-week">0</strong></span>
-        </div>
+        <div id="progress-delta" class="stat-big">+0 %</div>
+        <div id="progress-detail" class="stat-sub">Noch zu wenig Daten für den Vergleich</div>
       </div>
 
       <div class="quote-card">
         <i data-lucide="quote"></i>
-        <p>„Kleine Schritte jeden Tag führen zu großen Ergebnissen.“</p>
+        <p id="daily-quote">„Kleine Schritte jeden Tag führen zu großen Ergebnissen.“</p>
       </div>
     </section>
 
-    <!-- 5. REFLECTIONS VIEW (5-Minuten Journal) -->
+    <!-- ANSICHT: REFLECTIONS -->
     <section id="view-reflections" class="hidden">
       <div class="toggle-bar">
-        <button type="button" class="toggle-btn active" data-period="morning">
-          <i data-lucide="sun" style="width:16px;height:16px;"></i>
+        <button id="btn-period-morning" class="toggle-btn active" type="button">
+          <i data-lucide="sunrise"></i>
           <span>Morgens</span>
         </button>
-        <button type="button" class="toggle-btn" data-period="evening">
-          <i data-lucide="moon" style="width:16px;height:16px;"></i>
+        <button id="btn-period-evening" class="toggle-btn" type="button">
+          <i data-lucide="sunset"></i>
           <span>Abends</span>
         </button>
       </div>
 
       <form id="form-reflection" class="reflection-card">
-        <label id="ref-label-1" for="ref-q1">1. Wofür bin ich heute dankbar?</label>
-        <textarea id="ref-q1" placeholder="Deine Gedanken..."></textarea>
+        <label id="prompt-1-label" for="reflection-q1">1. Wofür bin ich heute dankbar?</label>
+        <textarea id="reflection-q1" placeholder="Deine Gedanken..."></textarea>
 
-        <label id="ref-label-2" for="ref-q2">2. Was würde diesen Tag großartig machen?</label>
-        <textarea id="ref-q2" placeholder="Deine Gedanken..."></textarea>
+        <label id="prompt-2-label" for="reflection-q2">2. Was würde diesen Tag großartig machen?</label>
+        <textarea id="reflection-q2" placeholder="Dein Fokus..."></textarea>
 
-        <label id="ref-label-3" for="ref-q3">3. Tägliche Affirmation:</label>
-        <textarea id="ref-q3" placeholder="Ich bin..."></textarea>
+        <label id="prompt-3-label" for="reflection-q3">3. Tägliche Affirmation</label>
+        <textarea id="reflection-q3" placeholder="Dein Leitsatz..."></textarea>
 
-        <button type="submit" id="btn-save-reflection" class="btn-primary full-width">
-          Eintrag speichern
-        </button>
+        <button type="submit" class="btn-primary full-width">Eintrag speichern</button>
+        <div id="reflection-status" class="status-note hidden"></div>
       </form>
     </section>
 
-    <!-- 6. PROFIL & DATENSICHERUNG VIEW -->
+    <!-- ANSICHT: PROFIL & BACKUP -->
     <section id="view-profile" class="hidden">
-      <!-- Statistik-Zusammenfassung -->
-      <div class="profile-stats-grid">
-        <div class="mini-stat-box">
-          <div id="prof-stat-goals" class="mini-stat-val">0</div>
-          <div class="mini-stat-lbl">Ziele erreicht</div>
-        </div>
-        <div class="mini-stat-box">
-          <div id="prof-stat-habits" class="mini-stat-val">0</div>
-          <div class="mini-stat-lbl">Aktive Habits</div>
-        </div>
-        <div class="mini-stat-box">
-          <div id="prof-stat-journal" class="mini-stat-val">0</div>
-          <div class="mini-stat-lbl">Journal-Tage</div>
-        </div>
-      </div>
-
-      <!-- Persönliches Profil -->
       <form id="form-profile" class="input-card">
-        <div class="profile-header-box">
-          <div id="profile-avatar-preview" class="profile-avatar-large">
-            <i data-lucide="clover"></i>
-          </div>
-          <div>
-            <div class="section-card-title">Persönliches Profil</div>
-            <p class="section-card-desc" style="margin-bottom:0;">Personalisiere deinen Clover-Workspace</p>
-          </div>
-        </div>
-
-        <label style="display:block;font-size:0.8rem;font-weight:600;color:var(--text-muted);margin-bottom:6px;">
-          Avatar-Symbol oder Initialen wählen
-        </label>
-        <div id="avatar-picker" class="avatar-picker">
-          <button type="button" class="avatar-option selected" data-avatar="initials" title="Initialen">AB</button>
-          <button type="button" class="avatar-option" data-avatar="clover" title="Kleeblatt"><i data-lucide="clover"></i></button>
-          <button type="button" class="avatar-option" data-avatar="star" title="Stern"><i data-lucide="star"></i></button>
-          <button type="button" class="avatar-option" data-avatar="crown" title="Krone"><i data-lucide="crown"></i></button>
-          <button type="button" class="avatar-option" data-avatar="mountain" title="Gipfel"><i data-lucide="mountain"></i></button>
-          <button type="button" class="avatar-option" data-avatar="zap" title="Energie"><i data-lucide="zap"></i></button>
-          <button type="button" class="avatar-option" data-avatar="heart" title="Herz"><i data-lucide="heart"></i></button>
-          <button type="button" class="avatar-option" data-avatar="compass" title="Kompass"><i data-lucide="compass"></i></button>
-          <button type="button" class="avatar-option" data-avatar="anchor" title="Anker"><i data-lucide="anchor"></i></button>
-          <button type="button" class="avatar-option" data-avatar="sparkles" title="Fokus"><i data-lucide="sparkles"></i></button>
-        </div>
-
-        <input
-          type="text"
-          id="profile-name-input"
-          placeholder="Dein Name (z. B. Alex)"
-          maxlength="40"
-        />
-        <input
-          type="text"
-          id="profile-motto-input"
-          placeholder="Fokus-Motto (z. B. Jeden Tag 1 % besser)"
-          maxlength="80"
-        />
-
-        <button type="submit" id="btn-save-profile" class="btn-primary full-width">
-          Profil speichern
-        </button>
+        <div class="card-title">Persönliches Profil</div>
+        <label style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:6px;">Avatar / Kürzel</label>
+        <div id="avatar-picker" class="avatar-picker"></div>
+        <input id="profile-name" type="text" placeholder="Dein Name (z. B. Alex)" />
+        <input id="profile-motto" type="text" placeholder="Dein Fokus-Motto (optional)" />
+        <button type="submit" class="btn-primary full-width">Profil speichern</button>
+        <div id="profile-status" class="status-note hidden"></div>
       </form>
 
-      <!-- Datensicherung & Export -->
       <div class="input-card">
-        <div class="section-card-title">
-          <i data-lucide="shield-check"></i>
-          <span>Datensicherung & Export</span>
-        </div>
-        <p class="section-card-desc">
-          Deine Daten werden lokal auf diesem Gerät gespeichert. Exportiere regelmäßig ein Backup, um nichts zu verlieren.
-        </p>
-
-        <div id="backup-notice" class="inline-notice hidden"></div>
-
-        <button type="button" id="btn-export-json" class="btn-primary full-width" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px;">
+        <div class="card-title">Datensicherung &amp; Export</div>
+        <button id="btn-export-json" class="btn-secondary" type="button">
           <i data-lucide="download"></i>
           <span>Vollständiges Backup sichern (.json)</span>
         </button>
-
-        <button type="button" id="btn-export-txt" class="btn-secondary">
+        <button id="btn-export-txt" class="btn-secondary" type="button">
           <i data-lucide="file-text"></i>
           <span>Lesbare Übersicht exportieren (.txt)</span>
         </button>
-
-        <label for="input-import-json" class="btn-secondary" style="margin-bottom: 12px;">
+        <button id="btn-import-json" class="btn-secondary" type="button">
           <i data-lucide="upload"></i>
           <span>Backup wiederherstellen (.json)</span>
-        </label>
-        <input type="file" id="input-import-json" accept=".json,application/json" class="hidden" />
-
-        <div style="border-top: 1px solid var(--border); padding-top: 12px; margin-top: 6px;">
-          <button type="button" id="btn-reset-data" class="btn-danger-outline">
-            <i data-lucide="trash-2"></i>
-            <span>Alle lokalen Daten zurücksetzen</span>
-          </button>
-        </div>
+        </button>
+        <input id="import-file-input" type="file" accept=".json,application/json" class="hidden" />
+        <button id="btn-reset-data" class="btn-danger" type="button">
+          <i data-lucide="trash-2"></i>
+          <span>Lokale Daten zurücksetzen</span>
+        </button>
+        <div id="backup-status" class="status-note hidden"></div>
       </div>
     </section>
   </div>
 
   <script>
-    const STORAGE_KEY = "clover_tracker_data";
-
-    // XSS-Schutz beim Rendern von Benutzereingaben
-    function escapeHtml(str) {
-      if (typeof str !== "string") return "";
-      return str
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-    }
-
-    function loadData() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          return {
-            profile: { name: "", motto: "", avatar: "clover" },
-            goals: [],
-            habits: [],
-            reflections: {}
-          };
-        }
-        const parsed = JSON.parse(raw);
-        return {
-          profile: parsed.profile && typeof parsed.profile === "object"
-            ? {
-                name: typeof parsed.profile.name === "string" ? parsed.profile.name : "",
-                motto: typeof parsed.profile.motto === "string" ? parsed.profile.motto : "",
-                avatar: typeof parsed.profile.avatar === "string" ? parsed.profile.avatar : "clover"
-              }
-            : { name: "", motto: "", avatar: "clover" },
-          goals: Array.isArray(parsed.goals) ? parsed.goals : [],
-          habits: Array.isArray(parsed.habits) ? parsed.habits : [],
-          reflections: parsed.reflections && typeof parsed.reflections === "object" ? parsed.reflections : {}
-        };
-      } catch (e) {
-        console.error("Fehler beim Laden aus localStorage:", e);
-        return {
-          profile: { name: "", motto: "", avatar: "clover" },
-          goals: [],
-          habits: [],
-          reflections: {}
-        };
-      }
-    }
-
-    function saveData(data) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      } catch (e) {
-        console.error("Fehler beim Speichern in localStorage:", e);
-      }
-    }
+    const STORAGE_KEY = "clover_tracker_data_v1";
+    const AVATAR_OPTIONS = ["CL", "★", "✦", "🌿", "🎯", "⚡"];
 
     function getTodayString() {
       const now = new Date();
@@ -1136,18 +799,47 @@
       return `${y}-${m}-${d}`;
     }
 
-    function formatDisplayDate() {
-      const now = new Date();
-      return now.toLocaleDateString("de-DE", {
-        day: "2-digit",
-        month: "short"
-      });
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function createDefaultData() {
+      return {
+        profile: { name: "", motto: "", avatar: "CL" },
+        goals: [],
+        habits: [],
+        reflections: {}
+      };
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("clover_tracker_data");
+        if (!raw) return createDefaultData();
+        const parsed = JSON.parse(raw);
+        return {
+          profile: Object.assign({ name: "", motto: "", avatar: "CL" }, parsed.profile || {}),
+          goals: Array.isArray(parsed.goals) ? parsed.goals : [],
+          habits: Array.isArray(parsed.habits) ? parsed.habits : [],
+          reflections: parsed.reflections && typeof parsed.reflections === "object" ? parsed.reflections : {}
+        };
+      } catch (err) {
+        return createDefaultData();
+      }
+    }
+
+    function saveData(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     }
 
     let appData = loadData();
     let currentReflectionPeriod = "morning";
-    let selectedAvatar = appData.profile.avatar || "clover";
-    let resetConfirmTimeout = null;
+    let resetConfirmTimer = null;
 
     const views = {
       clover: document.getElementById("view-clover"),
@@ -1161,85 +853,61 @@
     const viewTitles = {
       clover: "Clover",
       goals: "Goals (ABC)",
-      habits: "Habits",
+      habits: "Habits & Ziele",
       progress: "Progress",
       reflections: "Reflections",
       profile: "Profil & Backup"
     };
 
     const btnBack = document.getElementById("btn-back");
+    const btnProfile = document.getElementById("btn-profile");
     const headerTitle = document.getElementById("header-title");
     const headerDate = document.getElementById("header-date");
-    const btnOpenProfile = document.getElementById("btn-open-profile");
-    const topAvatarMini = document.getElementById("top-avatar-mini");
-    const topProfileName = document.getElementById("top-profile-name");
-    const homeGreeting = document.getElementById("home-greeting");
-    const homeMottoDisplay = document.getElementById("home-motto-display");
 
-    // Datum im Header setzen
-    headerDate.textContent = formatDisplayDate();
+    headerDate.textContent = new Date().toLocaleDateString("de-DE", {
+      weekday: "short",
+      day: "2-digit",
+      month: "long",
+      year: "numeric"
+    });
 
-    function getInitials(name) {
-      const cleaned = (name || "").trim();
-      if (!cleaned) return "CL";
-      const parts = cleaned.split(/\s+/);
-      if (parts.length === 1) {
-        return parts[0].substring(0, 2).toUpperCase();
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
       }
-      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-    }
-
-    function renderAvatarHtml(avatarType, name) {
-      if (avatarType === "initials") {
-        return escapeHtml(getInitials(name));
-      }
-      const allowedIcons = ["clover", "star", "crown", "mountain", "zap", "heart", "compass", "anchor", "sparkles"];
-      const safeIcon = allowedIcons.includes(avatarType) ? avatarType : "clover";
-      return `<i data-lucide="${safeIcon}"></i>`;
     }
 
     function updateProfileUI() {
-      const prof = appData.profile || { name: "", motto: "", avatar: "clover" };
-      const trimmedName = (prof.name || "").trim();
-      const trimmedMotto = (prof.motto || "").trim();
+      const avatarEl = document.getElementById("header-avatar");
+      const nameEl = document.getElementById("header-profile-name");
+      const banner = document.getElementById("welcome-banner");
+      const welcomeTitle = document.getElementById("welcome-title");
+      const welcomeMotto = document.getElementById("welcome-motto");
 
-      topAvatarMini.innerHTML = renderAvatarHtml(prof.avatar || "clover", trimmedName);
-      topProfileName.textContent = trimmedName ? trimmedName : "Profil";
+      const avatar = appData.profile.avatar || "CL";
+      const name = (appData.profile.name || "").trim();
+      const motto = (appData.profile.motto || "").trim();
 
-      if (trimmedName) {
-        homeGreeting.textContent = `Hallo ${trimmedName}, wähle deinen Fokus für heute`;
+      avatarEl.textContent = avatar;
+      nameEl.textContent = name || "Profil";
+
+      if (name || motto) {
+        banner.classList.remove("hidden");
+        welcomeTitle.textContent = name ? `Hallo, ${name}` : "Dein Fokus-Bereich";
+        welcomeMotto.textContent = motto ? `„${motto}“` : "";
+        welcomeMotto.classList.toggle("hidden", !motto);
       } else {
-        homeGreeting.textContent = "Wähle deinen Fokus für heute";
-      }
-
-      if (trimmedMotto) {
-        homeMottoDisplay.textContent = `„${trimmedMotto}“`;
-        homeMottoDisplay.classList.remove("hidden");
-      } else {
-        homeMottoDisplay.classList.add("hidden");
+        banner.classList.add("hidden");
       }
     }
 
     function showView(viewName) {
+      if (!views[viewName]) return;
       Object.values(views).forEach((el) => el.classList.add("hidden"));
-      if (views[viewName]) {
-        views[viewName].classList.remove("hidden");
-      }
+      views[viewName].classList.remove("hidden");
 
-      headerTitle.textContent = viewTitles[viewName] || "Clover";
-      if (viewName === "clover") {
-        btnBack.classList.add("hidden");
-        headerDate.classList.remove("hidden");
-        btnOpenProfile.classList.remove("hidden");
-      } else {
-        btnBack.classList.remove("hidden");
-        headerDate.classList.add("hidden");
-        if (viewName === "profile") {
-          btnOpenProfile.classList.add("hidden");
-        } else {
-          btnOpenProfile.classList.remove("hidden");
-        }
-      }
+      headerTitle.textContent = viewTitles[viewName];
+      btnBack.classList.toggle("hidden", viewName === "clover");
 
       if (viewName === "goals") renderGoals();
       if (viewName === "habits") renderHabits();
@@ -1247,11 +915,9 @@
       if (viewName === "reflections") renderReflections();
       if (viewName === "profile") renderProfileView();
 
-      updateProfileUI();
-      if (window.lucide) lucide.createIcons();
+      refreshIcons();
     }
 
-    // Navigation Event Listeners
     document.querySelectorAll(".clover-leaf").forEach((leaf) => {
       leaf.addEventListener("click", () => {
         const target = leaf.getAttribute("data-target");
@@ -1260,9 +926,9 @@
     });
 
     btnBack.addEventListener("click", () => showView("clover"));
-    btnOpenProfile.addEventListener("click", () => showView("profile"));
+    btnProfile.addEventListener("click", () => showView("profile"));
 
-    /* ================= 1. GOALS (ABC-METHODE) ================= */
+    // --- GOALS ---
     const formGoal = document.getElementById("form-goal");
     const goalInput = document.getElementById("goal-input");
     const goalPriority = document.getElementById("goal-priority");
@@ -1275,7 +941,7 @@
 
       appData.goals.push({
         id: "g_" + Date.now(),
-        text: text,
+        text,
         priority: goalPriority.value,
         completed: false,
         completedDate: null
@@ -1289,7 +955,6 @@
     function toggleGoal(id) {
       const goal = appData.goals.find((g) => g.id === id);
       if (!goal) return;
-
       goal.completed = !goal.completed;
       goal.completedDate = goal.completed ? getTodayString() : null;
       saveData(appData);
@@ -1324,16 +989,15 @@
           card.className = `item-card ${goal.completed ? "done" : ""}`;
           card.innerHTML = `
             <div class="item-left">
-              <button type="button" class="check-circle ${goal.completed ? "checked" : ""}" aria-label="Abhaken">
-                ${goal.completed ? '<i data-lucide="check" style="width:14px;height:14px;"></i>' : ""}
+              <button class="check-circle ${goal.completed ? "checked" : ""}" type="button" aria-label="Abhaken">
+                ${goal.completed ? "✓" : ""}
               </button>
               <span class="item-title">${escapeHtml(goal.text)}</span>
             </div>
-            <button type="button" class="delete-btn" aria-label="Löschen">
-              <i data-lucide="trash-2" style="width:16px;height:16px;"></i>
+            <button class="delete-btn" type="button" aria-label="Löschen">
+              <i data-lucide="trash-2"></i>
             </button>
           `;
-
           card.querySelector(".check-circle").addEventListener("click", () => toggleGoal(goal.id));
           card.querySelector(".delete-btn").addEventListener("click", () => deleteGoal(goal.id));
           goalsList.appendChild(card);
@@ -1341,40 +1005,43 @@
       });
 
       if (appData.goals.length === 0) {
-        goalsList.innerHTML = `<p class="subtitle" style="margin-top:20px;">Noch keine Ziele angelegt.</p>`;
+        goalsList.innerHTML = `<p class="subtitle" style="margin-top:16px;">Noch keine Ziele angelegt.</p>`;
       }
-      if (window.lucide) lucide.createIcons();
+      refreshIcons();
     }
 
-    /* ================= 2. HABITS (90-TAGE TRACKER) ================= */
+    // --- HABITS ---
     const formHabit = document.getElementById("form-habit");
     const habitInput = document.getElementById("habit-input");
-    const habitIcon = document.getElementById("habit-icon");
+    const habitCategory = document.getElementById("habit-category");
+    const habitRhythm = document.getElementById("habit-rhythm");
+    const habitDuration = document.getElementById("habit-duration");
     const habitsList = document.getElementById("habits-list");
-    const habitLimitNotice = document.getElementById("habit-limit-notice");
-    /* ================= 2. HABITS (UNBEGRENZTER TRACKER) ================= */
-    const formHabit = document.getElementById("form-habit");
-    const habitInput = document.getElementById("habit-input");
-    const habitIcon = document.getElementById("habit-icon");
-    const habitFrequency = document.getElementById("habit-frequency");
-    const habitTarget = document.getElementById("habit-target");
-    const habitsList = document.getElementById("habits-list");
+
+    const RHYTHM_LABELS = {
+      daily: "Täglich",
+      weekdays: "Werktags (Mo–Fr)",
+      "5x": "5x / Woche",
+      "3x": "3x / Woche"
+    };
 
     formHabit.addEventListener("submit", (e) => {
       e.preventDefault();
-
       const title = habitInput.value.trim();
       if (!title) return;
 
-      const targetDays = parseInt(habitTarget.value, 10);
+      const [iconName, categoryLabel] = habitCategory.value.split("|");
+      const durationVal = habitDuration.value;
 
       appData.habits.push({
-        id: "h_" + Date.now(),
-        title: title,
-        icon: habitIcon.value,
-        frequency: habitFrequency.value || "Täglich",
-        targetDays: isNaN(targetDays) ? 90 : targetDays,
-        completedDates: []
+        id: "h_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        title,
+        icon: iconName || "check",
+        category: categoryLabel || "Fokus",
+        rhythm: habitRhythm.value || "daily",
+        targetDays: durationVal === "streak" ? null : Number(durationVal),
+        completedCount: 0,
+        lastDate: null
       });
 
       saveData(appData);
@@ -1382,22 +1049,14 @@
       renderHabits();
     });
 
-    function toggleHabitToday(id) {
+    function incrementHabit(id) {
       const habit = appData.habits.find((h) => h.id === id);
       if (!habit) return;
-
       const today = getTodayString();
-      if (!Array.isArray(habit.completedDates)) {
-        habit.completedDates = [];
-      }
+      if (habit.lastDate === today) return;
 
-      const idx = habit.completedDates.indexOf(today);
-      if (idx === -1) {
-        habit.completedDates.push(today);
-      } else {
-        habit.completedDates.splice(idx, 1);
-      }
-
+      habit.completedCount = (habit.completedCount || 0) + 1;
+      habit.lastDate = today;
       saveData(appData);
       renderHabits();
     }
@@ -1410,298 +1069,180 @@
 
     function renderHabits() {
       habitsList.innerHTML = "";
-      const today = getTodayString();
-
       if (appData.habits.length === 0) {
-        habitsList.innerHTML = `<p class="subtitle" style="margin-top:20px;">Noch keine Habits gestartet.</p>`;
+        habitsList.innerHTML = `<p class="subtitle" style="margin-top:16px;">Noch keine Habits angelegt. Lege oben deinen ersten Habit an.</p>`;
         return;
       }
 
+      const today = getTodayString();
       appData.habits.forEach((habit) => {
-        const dates = Array.isArray(habit.completedDates) ? habit.completedDates : [];
-        const isDoneToday = dates.includes(today);
-        const dayCount = dates.length;
-        // Rückwärtskompatibilität für bestehende Habits ohne targetDays / frequency
-        const targetDays = typeof habit.targetDays === "number" ? habit.targetDays : 90;
-        const frequency = habit.frequency || "Täglich";
-        const isUnlimited = targetDays === 0;
-        const goalReached = !isUnlimited && dayCount >= targetDays;
-        const progressPercent = isUnlimited ? 0 : Math.min(100, Math.round((dayCount / targetDays) * 100));
-
-        const badgeText = isUnlimited
-          ? `${dayCount} ${dayCount === 1 ? "Tag" : "Tage"} Streak`
-          : `${dayCount} / ${targetDays} Tage`;
+        const count = habit.completedCount || 0;
+        const doneToday = habit.lastDate === today;
+        const hasTarget = typeof habit.targetDays === "number" && habit.targetDays > 0;
+        const pct = hasTarget ? Math.min(100, Math.round((count / habit.targetDays) * 100)) : 0;
+        const goalReached = hasTarget && count >= habit.targetDays;
+        const rhythmText = RHYTHM_LABELS[habit.rhythm] || "Täglich";
+        const targetText = hasTarget ? `${count}/${habit.targetDays} Tage` : `${count} Tage Streak`;
 
         const card = document.createElement("div");
-        card.className = `item-card ${isDoneToday ? "done" : ""}`;
+        card.className = "item-card";
         card.innerHTML = `
           <div class="item-left">
-            <button type="button" class="check-circle ${isDoneToday ? "checked" : ""}" aria-label="Habit heute abhaken">
-              ${isDoneToday ? '<i data-lucide="check" style="width:14px;height:14px;"></i>' : ""}
-            </button>
-            <div class="habit-icon-box">
-              <i data-lucide="${escapeHtml(habit.icon || "flame")}"></i>
+            <div class="check-circle ${doneToday ? "checked" : ""}">
+              <i data-lucide="${escapeHtml(habit.icon || "check")}"></i>
             </div>
-            <div class="item-content">
+            <div class="item-meta">
               <span class="item-title">${escapeHtml(habit.title)}</span>
-              <div class="habit-meta">
-                <span class="habit-freq-tag">${escapeHtml(frequency)}</span>
-                ${!isUnlimited ? `<span>${progressPercent} %</span>` : ""}
-              </div>
-              ${!isUnlimited ? `
-                <div class="habit-progress-bar">
-                  <div class="habit-progress-fill" style="width: ${progressPercent}%;"></div>
-                </div>
-              ` : ""}
+              <span class="item-sub">${escapeHtml(habit.category || "Habit")} · ${escapeHtml(rhythmText)} · ${escapeHtml(targetText)}</span>
+              ${hasTarget ? `<div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>` : ""}
             </div>
           </div>
-          <span class="habit-badge ${goalReached ? "goal-reached" : ""}">
-            ${badgeText}
-          </span>
-          <button type="button" class="delete-btn" aria-label="Habit löschen">
-            <i data-lucide="trash-2" style="width:16px;height:16px;"></i>
-          </button>
+          <div class="habit-actions">
+            <button class="habit-badge ${goalReached ? "goal-reached" : ""}" type="button" ${doneToday ? "disabled" : ""}>
+              ${doneToday ? "Erledigt" : "+1 Heute"}
+            </button>
+            <button class="delete-btn" type="button" aria-label="Löschen">
+              <i data-lucide="trash-2"></i>
+            </button>
+          </div>
         `;
 
-        card.querySelector(".check-circle").addEventListener("click", () => toggleHabitToday(habit.id));
+        card.querySelector(".habit-badge").addEventListener("click", () => incrementHabit(habit.id));
         card.querySelector(".delete-btn").addEventListener("click", () => deleteHabit(habit.id));
         habitsList.appendChild(card);
       });
 
-      if (window.lucide) lucide.createIcons();
+      refreshIcons();
     }
 
-    /* ================= 3. PROGRESS (WOCHENVERGLEICH) ================= */
-    const progressPercent = document.getElementById("progress-percent");
-    const progressSub = document.getElementById("progress-sub");
-    const statThisWeek = document.getElementById("stat-this-week");
-    const statLastWeek = document.getElementById("stat-last-week");
+    // --- PROGRESS ---
+    function countActivityInRange(startOffset, endOffset) {
+      const dates = new Set();
+      for (let i = startOffset; i <= endOffset; i++) {
+        dates.add(getDateOffsetString(i));
+      }
+      let score = 0;
+      appData.goals.forEach((g) => {
+        if (g.completed && g.completedDate && dates.has(g.completedDate)) score += 1;
+      });
+      appData.habits.forEach((h) => {
+        if (h.lastDate && dates.has(h.lastDate)) score += (h.completedCount || 1);
+      });
+      return score;
+    }
 
     function renderProgress() {
-      // Letzte 7 Tage (inkl. heute: Offset 0 bis -6)
-      const thisWeekDates = new Set();
-      for (let i = 0; i < 7; i++) {
-        thisWeekDates.add(getDateOffsetString(-i));
+      const currentWeek = countActivityInRange(-6, 0);
+      const prevWeek = countActivityInRange(-13, -7);
+      const deltaEl = document.getElementById("progress-delta");
+      const detailEl = document.getElementById("progress-detail");
+
+      if (prevWeek === 0 && currentWeek === 0) {
+        deltaEl.textContent = "+0 %";
+        detailEl.textContent = "Noch zu wenig Daten für den Vergleich";
+        return;
       }
 
-      // Vorwoche (Offset -7 bis -13)
-      const lastWeekDates = new Set();
-      for (let i = 7; i < 14; i++) {
-        lastWeekDates.add(getDateOffsetString(-i));
+      if (prevWeek === 0) {
+        deltaEl.textContent = `+${currentWeek * 100} %`;
+        detailEl.textContent = `Diese Woche: ${currentWeek} Aktivitätspunkte (Vorwoche: 0)`;
+        return;
       }
 
-      let thisWeekCount = 0;
-      let lastWeekCount = 0;
-
-      // Erledigte Goals zählen
-      appData.goals.forEach((goal) => {
-        if (goal.completed && goal.completedDate) {
-          if (thisWeekDates.has(goal.completedDate)) thisWeekCount++;
-          if (lastWeekDates.has(goal.completedDate)) lastWeekCount++;
-        }
-      });
-
-      // Erledigte Habit-Tage zählen
-      appData.habits.forEach((habit) => {
-        const dates = Array.isArray(habit.completedDates) ? habit.completedDates : [];
-        dates.forEach((d) => {
-          if (thisWeekDates.has(d)) thisWeekCount++;
-          if (lastWeekDates.has(d)) lastWeekCount++;
-        });
-      });
-
-      statThisWeek.textContent = `${thisWeekCount} erledigt`;
-      statLastWeek.textContent = `${lastWeekCount} erledigt`;
-
-      if (lastWeekCount === 0 && thisWeekCount === 0) {
-        progressPercent.textContent = "+0 %";
-        progressSub.textContent = "Noch zu wenig Daten für den Vergleich";
-      } else if (lastWeekCount === 0 && thisWeekCount > 0) {
-        progressPercent.textContent = "+100 %";
-        progressSub.textContent = `Starker Start! ${thisWeekCount} Aufgaben & Habits diese Woche geschafft.`;
-      } else {
-        const diff = Math.round(((thisWeekCount - lastWeekCount) / lastWeekCount) * 100);
-        const sign = diff >= 0 ? "+" : "";
-        progressPercent.textContent = `${sign}${diff} %`;
-        if (diff > 0) {
-          progressSub.textContent = `Du hast dich im Vergleich zur Vorwoche um ${diff} % gesteigert.`;
-        } else if (diff === 0) {
-          progressSub.textContent = "Konstante Leistung genau auf dem Niveau der Vorwoche.";
-        } else {
-          progressSub.textContent = `${Math.abs(diff)} % weniger als letzte Woche — bleib dran!`;
-        }
-      }
+      const diffPct = Math.round(((currentWeek - prevWeek) / prevWeek) * 100);
+      deltaEl.textContent = `${diffPct >= 0 ? "+" : ""}${diffPct} %`;
+      detailEl.textContent = `Diese Woche: ${currentWeek} · Vorwoche: ${prevWeek}`;
     }
 
-    /* ================= 4. REFLECTIONS (5-MIN JOURNAL) ================= */
-    const toggleBtns = document.querySelectorAll(".toggle-btn");
+    // --- REFLECTIONS ---
+    const btnMorning = document.getElementById("btn-period-morning");
+    const btnEvening = document.getElementById("btn-period-evening");
     const formReflection = document.getElementById("form-reflection");
-    const refLabel1 = document.getElementById("ref-label-1");
-    const refLabel2 = document.getElementById("ref-label-2");
-    const refLabel3 = document.getElementById("ref-label-3");
-    const refQ1 = document.getElementById("ref-q1");
-    const refQ2 = document.getElementById("ref-q2");
-    const refQ3 = document.getElementById("ref-q3");
-    const btnSaveReflection = document.getElementById("btn-save-reflection");
+    const q1 = document.getElementById("reflection-q1");
+    const q2 = document.getElementById("reflection-q2");
+    const q3 = document.getElementById("reflection-q3");
+    const reflectionStatus = document.getElementById("reflection-status");
 
-    const reflectionPrompts = {
-      morning: {
-        q1: "1. Wofür bin ich heute dankbar?",
-        p1: "Ich bin dankbar für...",
-        q2: "2. Was würde diesen Tag großartig machen?",
-        p2: "Mein wichtigstes Ziel heute...",
-        q3: "3. Tägliche Affirmation:",
-        p3: "Ich bin..."
-      },
-      evening: {
-        q1: "1. Was ist heute gut gelaufen?",
-        p1: "Erfolge und schöne Erlebnisse...",
-        q2: "2. Was hätte ich besser machen können?",
-        p2: "Erkenntnisse für morgen...",
-        q3: "3. Ein schöner Moment heute:",
-        p3: "Woran ich mich gerne erinnere..."
+    function setReflectionPeriod(period) {
+      currentReflectionPeriod = period;
+      btnMorning.classList.toggle("active", period === "morning");
+      btnEvening.classList.toggle("active", period === "evening");
+      reflectionStatus.classList.add("hidden");
+
+      if (period === "morning") {
+        document.getElementById("prompt-1-label").textContent = "1. Wofür bin ich heute dankbar?";
+        document.getElementById("prompt-2-label").textContent = "2. Was würde diesen Tag großartig machen?";
+        document.getElementById("prompt-3-label").textContent = "3. Tägliche Affirmation";
+      } else {
+        document.getElementById("prompt-1-label").textContent = "1. Was war heute mein bester Moment?";
+        document.getElementById("prompt-2-label").textContent = "2. Was habe ich heute gelernt oder verbessert?";
+        document.getElementById("prompt-3-label").textContent = "3. Worauf freue ich mich morgen?";
       }
-    };
-
-    toggleBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const period = btn.getAttribute("data-period");
-        if (!period || period === currentReflectionPeriod) return;
-
-        currentReflectionPeriod = period;
-        toggleBtns.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderReflections();
-      });
-    });
+      renderReflections();
+    }
 
     function renderReflections() {
-      const prompts = reflectionPrompts[currentReflectionPeriod];
-      refLabel1.textContent = prompts.q1;
-      refQ1.placeholder = prompts.p1;
-      refLabel2.textContent = prompts.q2;
-      refQ2.placeholder = prompts.p2;
-      refLabel3.textContent = prompts.q3;
-      refQ3.placeholder = prompts.p3;
-
-      const today = getTodayString();
-      const dayEntry = appData.reflections[today] || {};
-      const periodEntry = dayEntry[currentReflectionPeriod] || { q1: "", q2: "", q3: "" };
-
-      refQ1.value = periodEntry.q1 || "";
-      refQ2.value = periodEntry.q2 || "";
-      refQ3.value = periodEntry.q3 || "";
-      btnSaveReflection.textContent = "Eintrag speichern";
+      const key = `${getTodayString()}_${currentReflectionPeriod}`;
+      const entry = appData.reflections[key] || { q1: "", q2: "", q3: "" };
+      q1.value = entry.q1 || "";
+      q2.value = entry.q2 || "";
+      q3.value = entry.q3 || "";
     }
+
+    btnMorning.addEventListener("click", () => setReflectionPeriod("morning"));
+    btnEvening.addEventListener("click", () => setReflectionPeriod("evening"));
 
     formReflection.addEventListener("submit", (e) => {
       e.preventDefault();
-      const today = getTodayString();
-
-      if (!appData.reflections[today]) {
-        appData.reflections[today] = {};
-      }
-
-      appData.reflections[today][currentReflectionPeriod] = {
-        q1: refQ1.value.trim(),
-        q2: refQ2.value.trim(),
-        q3: refQ3.value.trim()
+      const key = `${getTodayString()}_${currentReflectionPeriod}`;
+      appData.reflections[key] = {
+        q1: q1.value.trim(),
+        q2: q2.value.trim(),
+        q3: q3.value.trim(),
+        savedAt: new Date().toISOString()
       };
-
       saveData(appData);
-
-      // Visuelles Speicher-Feedback
-      btnSaveReflection.textContent = "Gespeichert ✓";
-      setTimeout(() => {
-        btnSaveReflection.textContent = "Eintrag speichern";
-      }, 1800);
+      reflectionStatus.textContent = "Eintrag lokal gespeichert.";
+      reflectionStatus.classList.remove("hidden");
     });
 
-    /* ================= 5. PROFIL & DATENSICHERUNG ================= */
+    // --- PROFIL & BACKUP ---
     const formProfile = document.getElementById("form-profile");
-    const profileNameInput = document.getElementById("profile-name-input");
-    const profileMottoInput = document.getElementById("profile-motto-input");
-    const profileAvatarPreview = document.getElementById("profile-avatar-preview");
-    const avatarOptions = document.querySelectorAll(".avatar-option");
-    const btnSaveProfile = document.getElementById("btn-save-profile");
-
-    const profStatGoals = document.getElementById("prof-stat-goals");
-    const profStatHabits = document.getElementById("prof-stat-habits");
-    const profStatJournal = document.getElementById("prof-stat-journal");
-
+    const profileNameInput = document.getElementById("profile-name");
+    const profileMottoInput = document.getElementById("profile-motto");
+    const avatarPicker = document.getElementById("avatar-picker");
+    const profileStatus = document.getElementById("profile-status");
+    const backupStatus = document.getElementById("backup-status");
     const btnExportJson = document.getElementById("btn-export-json");
     const btnExportTxt = document.getElementById("btn-export-txt");
-    const inputImportJson = document.getElementById("input-import-json");
+    const btnImportJson = document.getElementById("btn-import-json");
+    const importFileInput = document.getElementById("import-file-input");
     const btnResetData = document.getElementById("btn-reset-data");
-    const backupNotice = document.getElementById("backup-notice");
 
-    function showBackupNotice(message, isError = false) {
-      backupNotice.textContent = message;
-      backupNotice.classList.remove("hidden", "error");
-      if (isError) {
-        backupNotice.classList.add("error");
-      }
-      setTimeout(() => {
-        backupNotice.classList.add("hidden");
-      }, 4500);
-    }
+    let selectedAvatar = appData.profile.avatar || "CL";
 
-    function updateAvatarPreview() {
-      const currentName = profileNameInput.value.trim();
-      const initialsBtn = document.querySelector('.avatar-option[data-avatar="initials"]');
-      if (initialsBtn) {
-        initialsBtn.textContent = getInitials(currentName);
-      }
-
-      avatarOptions.forEach((btn) => {
-        btn.classList.toggle("selected", btn.getAttribute("data-avatar") === selectedAvatar);
+    function renderAvatarPicker() {
+      avatarPicker.innerHTML = "";
+      AVATAR_OPTIONS.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `avatar-choice ${selectedAvatar === opt ? "active" : ""}`;
+        btn.textContent = opt;
+        btn.addEventListener("click", () => {
+          selectedAvatar = opt;
+          renderAvatarPicker();
+        });
+        avatarPicker.appendChild(btn);
       });
-
-      profileAvatarPreview.innerHTML = renderAvatarHtml(selectedAvatar, currentName);
-      if (window.lucide) lucide.createIcons();
     }
-
-    avatarOptions.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        selectedAvatar = btn.getAttribute("data-avatar") || "clover";
-        updateAvatarPreview();
-      });
-    });
-
-    profileNameInput.addEventListener("input", () => {
-      if (selectedAvatar === "initials") {
-        updateAvatarPreview();
-      } else {
-        const initialsBtn = document.querySelector('.avatar-option[data-avatar="initials"]');
-        if (initialsBtn) initialsBtn.textContent = getInitials(profileNameInput.value.trim());
-      }
-    });
 
     function renderProfileView() {
-      const prof = appData.profile || { name: "", motto: "", avatar: "clover" };
-      profileNameInput.value = prof.name || "";
-      profileMottoInput.value = prof.motto || "";
-      selectedAvatar = prof.avatar || "clover";
-      updateAvatarPreview();
-
-      // Gesamtstatistiken berechnen
-      const completedGoalsCount = appData.goals.filter((g) => g.completed).length;
-      const activeHabitsCount = appData.habits.length;
-      const journalDaysCount = Object.keys(appData.reflections || {}).filter((day) => {
-        const entry = appData.reflections[day];
-        if (!entry) return false;
-        const m = entry.morning && (entry.morning.q1 || entry.morning.q2 || entry.morning.q3);
-        const e = entry.evening && (entry.evening.q1 || entry.evening.q2 || entry.evening.q3);
-        return Boolean(m || e);
-      }).length;
-
-      profStatGoals.textContent = completedGoalsCount;
-      profStatHabits.textContent = activeHabitsCount;
-      profStatJournal.textContent = journalDaysCount;
-
-      // Reset-Button zurücksetzen
-      btnResetData.classList.remove("confirming");
-      btnResetData.innerHTML = `<i data-lucide="trash-2"></i><span>Alle lokalen Daten zurücksetzen</span>`;
+      selectedAvatar = appData.profile.avatar || "CL";
+      profileNameInput.value = appData.profile.name || "";
+      profileMottoInput.value = appData.profile.motto || "";
+      profileStatus.classList.add("hidden");
+      backupStatus.classList.add("hidden");
+      renderAvatarPicker();
     }
 
     formProfile.addEventListener("submit", (e) => {
@@ -1713,12 +1254,8 @@
       };
       saveData(appData);
       updateProfileUI();
-      if (window.lucide) lucide.createIcons();
-
-      btnSaveProfile.textContent = "Profil gespeichert ✓";
-      setTimeout(() => {
-        btnSaveProfile.textContent = "Profil speichern";
-      }, 1800);
+      profileStatus.textContent = "Profil gespeichert.";
+      profileStatus.classList.remove("hidden");
     });
 
     function triggerDownload(content, filename, mimeType) {
@@ -1729,164 +1266,111 @@
       a.download = filename;
       document.body.appendChild(a);
       a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    // 1. JSON Backup Export
     btnExportJson.addEventListener("click", () => {
-      const exportPayload = {
-        app: "Clover Focus & Habit Tracker",
-        version: 2,
+      const payload = {
+        app: "Clover",
         exportedAt: new Date().toISOString(),
         data: appData
       };
-      const filename = `clover-backup-${getTodayString()}.json`;
-      triggerDownload(JSON.stringify(exportPayload, null, 2), filename, "application/json");
-      showBackupNotice(`Backup "${filename}" wurde heruntergeladen.`);
+      triggerDownload(
+        JSON.stringify(payload, null, 2),
+        `clover-backup-${getTodayString()}.json`,
+        "application/json"
+      );
+      backupStatus.textContent = "JSON-Backup erstellt.";
+      backupStatus.classList.remove("hidden");
     });
 
-    // 2. Lesbare Text-Übersicht Export
     btnExportTxt.addEventListener("click", () => {
-      const lines = [];
-      const profName = appData.profile?.name ? ` (${appData.profile.name})` : "";
-      lines.push(`CLOVER — FOKUS & HABIT ÜBERSICHT${profName.toUpperCase()}`);
-      lines.push(`Exportiert am: ${new Date().toLocaleString("de-DE")}`);
-      if (appData.profile?.motto) {
-        lines.push(`Motto: „${appData.profile.motto}“`);
-      }
-      lines.push("==================================================\n");
-
-      lines.push("1. ZIELE (ABC-METHODE)");
-      if (appData.goals.length === 0) {
-        lines.push("  - Keine Ziele vorhanden.");
-      } else {
-        ["A", "B", "C"].forEach((prio) => {
-          const items = appData.goals.filter((g) => g.priority === prio);
-          items.forEach((g) => {
-            lines.push(`  [${g.completed ? "x" : " "}] (Prio ${prio}) ${g.text}`);
-          });
-        });
-      }
-      lines.push("");
-
-      lines.push("2. HABITS");
-      if (appData.habits.length === 0) {
-        lines.push("  - Keine Habits vorhanden.");
-      } else {
-        appData.habits.forEach((h) => {
-          const count = Array.isArray(h.completedDates) ? h.completedDates.length : 0;
-          const target = typeof h.targetDays === "number" ? h.targetDays : 90;
-          const freq = h.frequency || "Täglich";
-          const targetStr = target === 0 ? `${count} Tage Streak` : `${count}/${target} Tage`;
-          lines.push(`  - ${h.title} [${freq}] — Fortschritt: ${targetStr}`);
-        });
-      }
-      lines.push("");
-
-      lines.push("3. REFLECTIONS (5-MINUTEN JOURNAL)");
-      const refDates = Object.keys(appData.reflections || {}).sort().reverse();
-      if (refDates.length === 0) {
-        lines.push("  - Keine Journal-Einträge vorhanden.");
-      } else {
-        refDates.forEach((date) => {
-          const entry = appData.reflections[date];
-          lines.push(`  Datum: ${date}`);
-          if (entry.morning && (entry.morning.q1 || entry.morning.q2 || entry.morning.q3)) {
-            lines.push(`    Morgens:`);
-            if (entry.morning.q1) lines.push(`      Dankbar für: ${entry.morning.q1}`);
-            if (entry.morning.q2) lines.push(`      Großartig macht den Tag: ${entry.morning.q2}`);
-            if (entry.morning.q3) lines.push(`      Affirmation: ${entry.morning.q3}`);
-          }
-          if (entry.evening && (entry.evening.q1 || entry.evening.q2 || entry.evening.q3)) {
-            lines.push(`    Abends:`);
-            if (entry.evening.q1) lines.push(`      Gut gelaufen: ${entry.evening.q1}`);
-            if (entry.evening.q2) lines.push(`      Besser machen: ${entry.evening.q2}`);
-            if (entry.evening.q3) lines.push(`      Schöner Moment: ${entry.evening.q3}`);
-          }
-        });
-      }
-
-      const filename = `clover-uebersicht-${getTodayString()}.txt`;
-      triggerDownload(lines.join("\n"), filename, "text/plain;charset=utf-8");
-      showBackupNotice(`Text-Übersicht "${filename}" wurde erstellt.`);
+      const lines = [
+        "CLOVER — ÜBERSICHT & EXPORT",
+        `Datum: ${getTodayString()}`,
+        `Profil: ${appData.profile.name || "-"} | Motto: ${appData.profile.motto || "-"}`,
+        "",
+        "--- GOALS ---",
+        ...(appData.goals.length
+          ? appData.goals.map((g) => `[${g.completed ? "x" : " "}] (Prio ${g.priority}) ${g.text}`)
+          : ["Keine Ziele"]),
+        "",
+        "--- HABITS ---",
+        ...(appData.habits.length
+          ? appData.habits.map((h) => `- ${h.title} (${h.category}, ${h.completedCount || 0} Tage)`)
+          : ["Keine Habits"]),
+        "",
+        "--- REFLECTIONS ---",
+        ...Object.entries(appData.reflections).map(
+          ([k, v]) => `[${k}] 1: ${v.q1 || ""} | 2: ${v.q2 || ""} | 3: ${v.q3 || ""}`
+        )
+      ];
+      triggerDownload(lines.join("\n"), `clover-uebersicht-${getTodayString()}.txt`, "text/plain;charset=utf-8");
+      backupStatus.textContent = "Text-Übersicht exportiert.";
+      backupStatus.classList.remove("hidden");
     });
 
-    // 3. JSON Backup Import
-    inputImportJson.addEventListener("change", (e) => {
+    btnImportJson.addEventListener("click", () => {
+      importFileInput.value = "";
+      importFileInput.click();
+    });
+
+    importFileInput.addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-
       const reader = new FileReader();
-      reader.onload = (event) => {
+      reader.onload = () => {
         try {
-          const parsed = JSON.parse(event.target.result);
-          const imported = parsed && parsed.data ? parsed.data : parsed;
-
-          if (!imported || (!Array.isArray(imported.goals) && !Array.isArray(imported.habits))) {
-            showBackupNotice("Ungültige Backup-Datei. Bitte wähle ein gültiges Clover-JSON.", true);
-            inputImportJson.value = "";
-            return;
-          }
-
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          const imported = parsed.data && typeof parsed.data === "object" ? parsed.data : parsed;
           appData = {
-            profile: imported.profile && typeof imported.profile === "object"
-              ? {
-                  name: typeof imported.profile.name === "string" ? imported.profile.name : "",
-                  motto: typeof imported.profile.motto === "string" ? imported.profile.motto : "",
-                  avatar: typeof imported.profile.avatar === "string" ? imported.profile.avatar : "clover"
-                }
-              : appData.profile,
+            profile: Object.assign({ name: "", motto: "", avatar: "CL" }, imported.profile || {}),
             goals: Array.isArray(imported.goals) ? imported.goals : [],
             habits: Array.isArray(imported.habits) ? imported.habits : [],
             reflections: imported.reflections && typeof imported.reflections === "object" ? imported.reflections : {}
           };
-
           saveData(appData);
           updateProfileUI();
           renderProfileView();
-          if (window.lucide) lucide.createIcons();
-          showBackupNotice("Backup erfolgreich wiederhergestellt!");
+          backupStatus.textContent = "Backup erfolgreich wiederhergestellt.";
+          backupStatus.classList.remove("hidden");
         } catch (err) {
-          console.error("Import-Fehler:", err);
-          showBackupNotice("Fehler beim Lesen der Datei. Ist es eine gültige JSON-Datei?", true);
+          backupStatus.textContent = "Ungültige JSON-Datei.";
+          backupStatus.classList.remove("hidden");
         }
-        inputImportJson.value = "";
       };
       reader.readAsText(file);
     });
 
-    // 4. Sicherer Zwei-Stufen-Reset
     btnResetData.addEventListener("click", () => {
-      if (!btnResetData.classList.contains("confirming")) {
-        btnResetData.classList.add("confirming");
-        btnResetData.innerHTML = `<i data-lucide="alert-triangle"></i><span>Wirklich alle Daten löschen? (Erneut tippen)</span>`;
-        if (window.lucide) lucide.createIcons();
-
-        clearTimeout(resetConfirmTimeout);
-        resetConfirmTimeout = setTimeout(() => {
-          btnResetData.classList.remove("confirming");
-          btnResetData.innerHTML = `<i data-lucide="trash-2"></i><span>Alle lokalen Daten zurücksetzen</span>`;
-          if (window.lucide) lucide.createIcons();
+      if (!btnResetData.dataset.confirm) {
+        btnResetData.dataset.confirm = "1";
+        btnResetData.textContent = "Wirklich alle Daten löschen? Nochmal tippen";
+        clearTimeout(resetConfirmTimer);
+        resetConfirmTimer = setTimeout(() => {
+          delete btnResetData.dataset.confirm;
+          btnResetData.innerHTML = `<i data-lucide="trash-2"></i><span>Lokale Daten zurücksetzen</span>`;
+          refreshIcons();
         }, 4000);
       } else {
-        clearTimeout(resetConfirmTimeout);
-        appData = {
-          profile: { name: "", motto: "", avatar: "clover" },
-          goals: [],
-          habits: [],
-          reflections: {}
-        };
+        clearTimeout(resetConfirmTimer);
+        delete btnResetData.dataset.confirm;
+        appData = createDefaultData();
         saveData(appData);
         updateProfileUI();
         renderProfileView();
-        if (window.lucide) lucide.createIcons();
-        showBackupNotice("Alle lokalen Daten wurden zurückgesetzt.");
+        btnResetData.innerHTML = `<i data-lucide="trash-2"></i><span>Lokale Daten zurücksetzen</span>`;
+        refreshIcons();
+        backupStatus.textContent = "Alle lokalen Daten wurden zurückgesetzt.";
+        backupStatus.classList.remove("hidden");
       }
     });
 
-    // App initialisieren
+    // Initialisierung
+    updateProfileUI();
     showView("clover");
+    window.addEventListener("load", refreshIcons);
   </script>
 </body>
 </html>
